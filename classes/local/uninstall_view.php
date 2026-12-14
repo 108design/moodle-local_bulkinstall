@@ -23,8 +23,8 @@ final class uninstall_view {
         return get_string('uninstall' . $key, 'local_bulkinstall', $data);
     }
 
-    private static function start_form(string $action, string $extra = ''): string {
-        return \html_writer::start_tag('form', ['method' => 'post',
+    private static function start_form(string $action, string $extra = '', array $attributes = []): string {
+        return \html_writer::start_tag('form', $attributes + ['method' => 'post',
             'action' => (new \moodle_url('/local/bulkinstall/uninstall.php'))->out(false)])
             . self::hidden('sesskey', sesskey()) . self::hidden('action', $action) . $extra;
     }
@@ -151,13 +151,14 @@ final class uninstall_view {
                 ? self::action('apply', self::text('applyexclusion'), 'btn-primary', $preview['token']) : '')
                 . self::action('cancel', get_string('cancel')), 'bi-blocked-actions');
         } else if ($plan['canuninstall']) {
-            $html .= self::start_form('execute', self::hidden('token', $preview['token']))
+            $html .= self::start_form('execute', self::hidden('token', $preview['token']), ['id' => 'bi-uninstall-execute'])
                 . \html_writer::div(\html_writer::tag('label', \html_writer::empty_tag('input', [
                     'type' => 'checkbox', 'name' => 'acknowledge', 'value' => '1', 'required' => 'required',
                 ]) . ' ' . self::text('acknowledge'), ['class' => 'mb-0']), 'bu-choice mb-4')
-                . self::button(self::text('confirm', count($plan['affected'])), 'btn-danger')
                 . \html_writer::end_tag('form')
-                . \html_writer::div(self::action('cancel', get_string('cancel')), 'mt-3');
+                . \html_writer::div(self::button(self::text('confirm', count($plan['affected'])), 'btn-danger',
+                    ['form' => 'bi-uninstall-execute'])
+                    . self::action('cancel', get_string('cancel')), 'bi-blocked-actions');
         } else {
             $html .= \html_writer::div(self::button(self::text('confirm', count($plan['affected'])), 'btn-danger',
                     ['disabled' => 'disabled', 'type' => 'button'])
