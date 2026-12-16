@@ -11,8 +11,20 @@ defined('MOODLE_INTERNAL') || die();
 /** The sole, explicit SM/MB LE to standalone Pro exception to the installed edition policy. */
 final class edition_transition {
     private const SOURCES = [
-        'local_scriptmanager' => ['versions' => [2026010105, 2026010107, 2026010110, 2026010111], 'family' => 'scriptmanager-schema-v2'],
-        'local_menubuilder' => ['versions' => [2026010102, 2026010109, 2026010112, 2026010113], 'family' => 'default'],
+        'local_scriptmanager' => [
+            'versions' => [
+                2026010105, 2026010107, 2026010110, 2026010111, 2026010112, 2026010113,
+                2026010114, 2026010115, 2026010116, 2026010117,
+            ],
+            'family' => 'scriptmanager-schema-v2',
+        ],
+        'local_menubuilder' => [
+            'versions' => [
+                2026010102, 2026010109, 2026010112, 2026010113, 2026010114, 2026010115,
+                2026010116, 2026010117, 2026010118, 2026010119,
+            ],
+            'family' => 'default',
+        ],
     ];
 
     /** Exact signed version-to-schema binding; historical targets retain their original literal profile. */

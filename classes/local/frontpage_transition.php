@@ -8,7 +8,15 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Frontpage Free Core migration and its independently optional paid Course Activity. */
 final class frontpage_transition {
-    private const SOURCES = ['local_frontpage' => [2026010103, 2026010118, 2026010121, 2026010122], 'mod_frontpage' => [2026010102, 2026010107, 2026010108, 2026010109]];
+    private const SOURCES = [
+        'local_frontpage' => [
+            2026010103, 2026010118, 2026010121, 2026010122, 2026010123, 2026010124,
+            2026010125, 2026010126, 2026010127, 2026010128, 2026010129, 2026010130,
+        ],
+        'mod_frontpage' => [
+            2026010102, 2026010107, 2026010108, 2026010109, 2026010110, 2026010111,
+        ],
+    ];
 
     public static function inspect(string $zipfile, string $root, string $component, int $version): ?array {
         global $CFG, $DB, $USER;
